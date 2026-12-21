@@ -2,6 +2,10 @@
 
 Per versie een kop `## <versie>` (gelijk aan `versie=` in agent/VERSIE). De release-workflow zet de tekst onder die kop in de release; de draaier toont hem bij Nieuwe agentversie.
 
+## 0.2.12
+
+- Netwerkchecks: met een of meer regels `bereik=naam|soort|doel` in de config controleert de agent elke minuut zelf of iets in het eigen netwerk bereikbaar is: `tcp` (host:poort), `dns` (server, of server#naam) of `http` (een webadres). Hooguit 20 regels. De controles lopen op de achtergrond, dus een trage of dode bestemming houdt de meting nooit op. Er gaan alleen de naam, de uitslag, de duur en een korte vaste reden (zoals time-out of geweigerd) naar de draaier, nooit het adres. Na drie mislukte rondes achter elkaar meldt de draaier dat het niet bereikbaar is vanaf deze machine. In de Home Assistant-add-on vul je ze in bij Configuratie, onder bereikbaarheid. Zonder regels verandert er niets.
+
 ## 0.2.11
 
 - Home Assistant (add-on): met `home_assistant=ja` in de config leest de agent elke vijf minuten de Supervisor-API (alleen lezen, standaardrol: `/core/info`, `/supervisor/info`, `/os/info`, `/host/info`, `/info`) en stuurt de versies van Core, Supervisor en OS, of er updates zijn, of de Supervisor gezond en ondersteund is en de schijf van de host mee in het blok `ha`. Het token (`SUPERVISOR_TOKEN`) gaat nooit mee. Daarbij ook: de meldingen en adviezen van de Supervisor (alleen de vaste codes, zoals `no_current_backup`), onveilige of niet-ondersteunde redenen, verbruik van Core en Supervisor, slijtage van de schijf van de host, of de klok van de host klopt, of host en Supervisor internet hebben en sinds wanneer de host aan staat. De stand wordt op de achtergrond ververst, zodat een trage Supervisor de meting nooit ophoudt. Een ontbrekend of onbekend veld wordt onbekend, geen fout. Zonder die instelling verandert er niets.

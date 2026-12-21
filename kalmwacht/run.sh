@@ -25,5 +25,14 @@ docker_socket=
 home_assistant=ja
 CONF
 
+# Netwerkchecks (optioneel): per regel Naam|soort|doel, soort tcp, dns of http. Het doel komt alleen in het
+# configbestand, nooit in het logboek. Nieuwe regels en CR worden verwijderd.
+if bashio::config.has_value 'bereikbaarheid'; then
+  while IFS= read -r regel; do
+    regel="$(printf '%s' "${regel}" | tr -d '\r\n')"
+    if [ -n "${regel}" ]; then printf 'bereik=%s\n' "${regel}" >> /data/agent.conf; fi
+  done < <(bashio::config 'bereikbaarheid')
+fi
+
 bashio::log.info "Kalmwacht-agent start, meldt zich bij ${DRAAIER}."
 exec /usr/local/bin/kalmwacht-agent -config /data/agent.conf

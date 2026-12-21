@@ -1,5 +1,5 @@
 name: Kalmwacht-agent
-version: "0.2.11"
+version: "0.2.12"
 slug: kalmwacht_agent
 description: Meet deze Home Assistant-installatie en stuurt de cijfers naar je eigen Kalmwacht-monitoring.
 url: https://github.com/kalmwacht/kalmwacht-ha-addon
@@ -19,8 +19,10 @@ options:
   draaier: ""
   inschrijfsleutel: ""
   ritme_s: 60
+  bereikbaarheid: []
 schema:
   draaier: str
   inschrijfsleutel: password
   ritme_s: int(15,3600)
+  bereikbaarheid: [str]?
 image: ghcr.io/kalmwacht/kalmwacht-ha-addon-{arch}
