@@ -24,5 +24,6 @@ schema:
   draaier: str
   inschrijfsleutel: password
   ritme_s: int(15,3600)
-  bereikbaarheid: [str]?
+  bereikbaarheid:
+    - str
 image: ghcr.io/kalmwacht/kalmwacht-ha-addon-{arch}
