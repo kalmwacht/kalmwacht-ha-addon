@@ -1,0 +1,5 @@
+# Basisimage per architectuur (met s6-overlay en bashio). Vastgezet op een versie, niet op latest;
+# Renovate werkt dit bij.
+build_from:
+  amd64: ghcr.io/home-assistant/amd64-base:3.24-2026.11.1
+  aarch64: ghcr.io/home-assistant/aarch64-base:3.24-2026.11.1

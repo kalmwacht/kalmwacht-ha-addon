@@ -1,0 +1,26 @@
+name: Kalmwacht-agent
+version: "0.2.11"
+slug: kalmwacht_agent
+description: Meet deze Home Assistant-installatie en stuurt de cijfers naar je eigen Kalmwacht-monitoring.
+url: https://github.com/kalmwacht/kalmwacht-ha-addon
+arch:
+  - amd64
+  - aarch64
+# De agent is push-only: geen poorten, geen host-netwerk, geen extra rechten.
+init: false
+startup: services
+boot: auto
+# De Supervisor-API met de standaardrol (alleen lezen: /info, /host/info, /os/info, /supervisor/info, /core/info).
+hassio_api: true
+hassio_role: default
+apparmor: true
+# Geen homeassistant_api (dat geeft beheerdersrechten), geen host_network, geen full_access.
+options:
+  draaier: ""
+  inschrijfsleutel: ""
+  ritme_s: 60
+schema:
+  draaier: str
+  inschrijfsleutel: password
+  ritme_s: int(15,3600)
+image: ghcr.io/kalmwacht/kalmwacht-ha-addon-{arch}
