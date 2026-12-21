@@ -2,6 +2,10 @@
 
 Per versie een kop `## <versie>` (gelijk aan `versie=` in agent/VERSIE). De release-workflow zet de tekst onder die kop in de release; de draaier toont hem bij Nieuwe agentversie.
 
+## 0.2.13
+
+- Home Assistant-add-on: de laatste regel van `bereikbaarheid` werd bij het opstarten overgeslagen, zodat bij twee of meer regels de laatste nooit gecontroleerd werd. Opgelost. De agent schrijft nu bij het starten hoeveel bereik-controles actief zijn (alleen het aantal, nooit het adres), zodat een ontbrekende regel meteen in het log opvalt.
+
 ## 0.2.12
 
 - Netwerkchecks: met een of meer regels `bereik=naam|soort|doel` in de config controleert de agent elke minuut zelf of iets in het eigen netwerk bereikbaar is: `tcp` (host:poort), `dns` (server, of server#naam) of `http` (een webadres). Hooguit 20 regels. De controles lopen op de achtergrond, dus een trage of dode bestemming houdt de meting nooit op. Er gaan alleen de naam, de uitslag, de duur en een korte vaste reden (zoals time-out of geweigerd) naar de draaier, nooit het adres. Na drie mislukte rondes achter elkaar meldt de draaier dat het niet bereikbaar is vanaf deze machine. In de Home Assistant-add-on vul je ze in bij Configuratie, onder bereikbaarheid. Zonder regels verandert er niets.

@@ -1,5 +1,5 @@
 name: Kalmwacht-agent
-version: "0.2.12"
+version: "0.2.13"
 slug: kalmwacht_agent
 description: Meet deze Home Assistant-installatie en stuurt de cijfers naar je eigen Kalmwacht-monitoring.
 url: https://github.com/kalmwacht/kalmwacht-ha-addon

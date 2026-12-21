@@ -28,7 +28,8 @@ CONF
 # Netwerkchecks (optioneel): per regel Naam|soort|doel, soort tcp, dns of http. Het doel komt alleen in het
 # configbestand, nooit in het logboek. Nieuwe regels en CR worden verwijderd.
 if bashio::config.has_value 'bereikbaarheid'; then
-  while IFS= read -r regel; do
+  # || [ -n ]: bashio geeft de laatste regel zonder einde-regel; zonder dit slaat read hem over
+  while IFS= read -r regel || [ -n "${regel}" ]; do
     regel="$(printf '%s' "${regel}" | tr -d '\r\n')"
     if [ -n "${regel}" ]; then printf 'bereik=%s\n' "${regel}" >> /data/agent.conf; fi
   done < <(bashio::config 'bereikbaarheid')
